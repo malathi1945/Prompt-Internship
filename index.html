@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Digital — Modern Responsive UI</title>
+  <meta name="description" content="Professional, responsive front-end template — hero, features, contact form, and footer built with Tailwind CSS." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind custom configuration
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6C5CE7',
+            accent: '#00C2FF',
+            glass: 'rgba(255,255,255,0.06)'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* subtle body background gradient */
+    :root{--glass: rgba(255,255,255,0.06)}
+    body {font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    /* small focus ring for accessibility */
+    :focus{outline: none}
+    .focus-ring:focus{box-shadow:0 0 0 4px rgba(108,92,231,0.12);border-radius:8px}
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-[#0f172a] to-black text-slate-100 antialiased">
+
+  <!-- Container -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <header class="backdrop-blur-md bg-[rgba(255,255,255,0.02)] border-b border-white/6 sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand -->
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
+              <!-- simple logo mark -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <path d="M4 12h16M12 4v16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="text-lg font-semibold tracking-tight">Acme Digital</span>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="#home" class="text-slate-200 hover:text-white transition">Home</a>
+            <a href="#services" class="text-slate-300 hover:text-white transition">Services</a>
+            <a href="#projects" class="text-slate-300 hover:text-white transition">Projects</a>
+            <a href="#contact" class="text-slate-300 hover:text-white transition">Contact</a>
+            <a href="#" class="ml-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-accent text-black font-medium shadow-md hover:scale-[1.02] transform transition">Get Started
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </nav>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-md focus-ring">
+              <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-4 pt-4 pb-6 space-y-3">
+          <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-white/3">Home</a>
+          <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-white/3">Services</a>
+          <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-white/3">Projects</a>
+          <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-white/3">Contact</a>
+          <div class="pt-2">
+            <a href="#" class="block text-center px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-accent text-black font-medium">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="flex-1">
+      <section class="relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">Beautifully crafted digital experiences for modern teams</h1>
+              <p class="mt-4 text-lg text-slate-300 max-w-xl">We design and build responsive products — websites, dashboards, and landing pages — that scale across devices and help convert visitors into customers.</p>
+
+              <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <a href="#contact" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-black font-semibold shadow-md hover:scale-[1.02] transition">Contact Us
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <a href="#services" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/8 text-slate-100 hover:bg-white/2 transition">Our Services</a>
+              </div>
+
+              <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-md">
+                <div class="text-center">
+                  <div class="text-sm text-slate-300">Projects Delivered</div>
+                  <div class="text-xl font-semibold">120+</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-sm text-slate-300">Clients</div>
+                  <div class="text-xl font-semibold">45+</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-sm text-slate-300">Avg. Conversion</div>
+                  <div class="text-xl font-semibold">18%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Illustration / image -->
+            <div class="lg:col-span-5">
+              <div class="w-full rounded-2xl p-1 bg-gradient-to-br from-white/5 via-white/3 to-white/2 shadow-2xl">
+                <div class="bg-[rgba(255,255,255,0.03)] rounded-2xl p-6">
+                  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c6bef6e84ffd5e4d1e3a5faa1de2a6f" alt="Team collaborating on design" class="rounded-xl w-full h-64 object-cover shadow-inner" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- subtle decorative shapes -->
+        <div class="pointer-events-none absolute -right-20 -top-24 opacity-20 transform rotate-12">
+          <svg width="360" height="360" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g1" x1="0%" x2="100%"><stop offset="0%" stop-color="#6C5CE7" stop-opacity="0.25"/><stop offset="100%" stop-color="#00C2FF" stop-opacity="0.15"/></linearGradient></defs>
+            <circle cx="100" cy="100" r="80" fill="url(#g1)" />
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- SERVICES / FEATURES -->
+      <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold">Services we provide</h2>
+          <p class="mt-2 text-slate-300 max-w-2xl mx-auto">Product design, frontend engineering, and performance optimization — tailored to your brand and users.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <!-- icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Responsive UI & UX</h3>
+            <p class="mt-2 text-slate-300">Design systems, accessible components, and pixel-perfect layouts that work across devices.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2-1.343-2-3-2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12v7" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Frontend Development</h3>
+            <p class="mt-2 text-slate-300">Modern frameworks, performant builds, and maintainable CSS powered by Tailwind and component-driven architecture.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 11h14M7 15h10" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Performance & SEO</h3>
+            <p class="mt-2 text-slate-300">Optimized assets, accessibility audits, and semantic markup to boost speed and discoverability.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Design Systems</h3>
+            <p class="mt-2 text-slate-300">Reusable patterns, tokens, and documentation to keep product teams aligned and shipping fast.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M7 11h10M10 15h4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Accessibility</h3>
+            <p class="mt-2 text-slate-300">WCAG-minded development: keyboard navigation, focus states, and semantic content structure.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="group bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-6 hover:scale-[1.02] transition-transform shadow-lg">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3v18" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Consulting & Training</h3>
+            <p class="mt-2 text-slate-300">Workshops on design systems, CSS architecture, and performance best practices for in-house teams.</p>
+            <div class="mt-4">
+              <a href="#" class="text-sm font-medium text-primary hover:underline">Learn more →</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- CONTACT / LEAD FORM -->
+      <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+          <!-- Contact card -->
+          <div class="bg-[rgba(255,255,255,0.03)] border border-white/6 rounded-2xl p-8 shadow-lg">
+            <h3 class="text-2xl font-semibold">Get in touch</h3>
+            <p class="mt-2 text-slate-300">Fill out the form and our team will reach out within 1 business day to discuss your project and next steps.</p>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="p-3 rounded-lg bg-gradient-to-br from-primary to-accent w-12 h-12 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 8.5A2.5 2.5 0 014.5 6h15A2.5 2.5 0 0122 8.5v7A2.5 2.5 0 0119.5 18h-15A2.5 2.5 0 012 15.5v-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm text-slate-300">Email</div>
+                  <div class="font-medium">hello@acmedigital.com</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="p-3 rounded-lg bg-gradient-to-br from-primary to-accent w-12 h-12 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.66l.86 2.57a1 1 0 01-.2 1.01L8.4 9.6a12.04 12.04 0 005.93 5.93l1.36-1.36a1 1 0 011.01-.2l2.57.86a1 1 0 01.66.94V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm text-slate-300">Phone</div>
+                  <div class="font-medium">+91 98765 43210</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 text-sm text-slate-400">Or use the contact form — include basic details and an approximate budget to help us prepare.</div>
+          </div>
+
+          <!-- Form -->
+          <form id="contactForm" class="bg-[rgba(255,255,255,0.02)] border border-white/5 rounded-2xl p-8 shadow-lg" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="firstName" class="block text-sm font-medium text-slate-200">First name</label>
+                <input id="firstName" name="firstName" type="text" required class="mt-1 block w-full rounded-lg border border-white/6 bg-transparent px-4 py-3 placeholder:text-slate-400 focus:ring-0 focus-ring" placeholder="Asha" />
+                <p class="mt-1 text-xs text-rose-400 hidden" id="firstNameError">Please enter your first name.</p>
+              </div>
+
+              <div>
+                <label for="lastName" class="block text-sm font-medium text-slate-200">Last name</label>
+                <input id="lastName" name="lastName" type="text" class="mt-1 block w-full rounded-lg border border-white/6 bg-transparent px-4 py-3 placeholder:text-slate-400 focus:ring-0 focus-ring" placeholder="Kumar" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="email" class="block text-sm font-medium text-slate-200">Email</label>
+                <input id="email" name="email" type="email" required class="mt-1 block w-full rounded-lg border border-white/6 bg-transparent px-4 py-3 placeholder:text-slate-400 focus:ring-0 focus-ring" placeholder="you@company.com" />
+                <p class="mt-1 text-xs text-rose-400 hidden" id="emailError">Enter a valid email address.</p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="phone" class="block text-sm font-medium text-slate-200">Phone (optional)</label>
+                <input id="phone" name="phone" type="tel" class="mt-1 block w-full rounded-lg border border-white/6 bg-transparent px-4 py-3 placeholder:text-slate-400 focus:ring-0 focus-ring" placeholder="+91 98765 43210" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="message" class="block text-sm font-medium text-slate-200">Message</label>
+                <textarea id="message" name="message" rows="5" required class="mt-1 block w-full rounded-lg border border-white/6 bg-transparent px-4 py-3 placeholder:text-slate-400 focus:ring-0 focus-ring" placeholder="Tell us about your project and goals"></textarea>
+                <p class="mt-1 text-xs text-rose-400 hidden" id="messageError">Please enter a short message or project brief.</p>
+              </div>
+
+              <div class="sm:col-span-2 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <input id="subscribe" name="subscribe" type="checkbox" class="h-4 w-4 rounded border-white/6 text-primary bg-transparent focus-ring" />
+                  <label for="subscribe" class="text-sm text-slate-300">Subscribe to brief updates</label>
+                </div>
+
+                <button type="submit" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-black font-semibold shadow-md hover:scale-[1.02] transition">Send message
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <p id="formStatus" class="mt-4 text-sm text-slate-300 hidden">Thanks — we'll be in touch soon.</p>
+          </form>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[rgba(255,255,255,0.02)] border-t border-white/6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                  <path d="M4 12h16M12 4v16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold">Acme Digital</div>
+                <div class="text-sm text-slate-400">Modern UI & frontend engineering</div>
+              </div>
+            </div>
+
+            <div class="mt-6 text-sm text-slate-300">
+              123 Design Street<br />Bengaluru, Karnataka<br />India
+            </div>
+          </div>
+
+          <div class="md:col-span-1">
+            <div class="grid grid-cols-2 gap-4 sm:flex sm:gap-8">
+              <div>
+                <h4 class="text-sm font-semibold">Company</h4>
+                <ul class="mt-3 text-sm text-slate-300 space-y-2">
+                  <li><a href="#" class="hover:underline">About</a></li>
+                  <li><a href="#" class="hover:underline">Careers</a></li>
+                  <li><a href="#" class="hover:underline">Blog</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="text-sm font-semibold">Resources</h4>
+                <ul class="mt-3 text-sm text-slate-300 space-y-2">
+                  <li><a href="#" class="hover:underline">Documentation</a></li>
+                  <li><a href="#" class="hover:underline">Support</a></li>
+                  <li><a href="#" class="hover:underline">Privacy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-4">
+            <div>
+              <h4 class="text-sm font-semibold">Follow us</h4>
+              <div class="mt-3 flex items-center gap-3">
+                <!-- social icons -->
+                <a href="#" class="p-2 rounded-md hover:bg-white/3 focus-ring" aria-label="Twitter">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 7.5v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                </a>
+                <a href="#" class="p-2 rounded-md hover:bg-white/3 focus-ring" aria-label="LinkedIn">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-12h4v1a4 4 0 014-1zM2 9h4v12H2zM4 4a2 2 0 110 4 2 2 0 010-4z"/></svg>
+                </a>
+                <a href="#" class="p-2 rounded-md hover:bg-white/3 focus-ring" aria-label="GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.38-3.87-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.26 3.39.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.72 0-1.26.45-2.28 1.2-3.08-.12-.3-.52-1.52.12-3.17 0 0 .98-.31 3.2 1.18a11.1 11.1 0 012.92-.4c.99 0 1.99.13 2.92.4 2.22-1.49 3.2-1.18 3.2-1.18.64 1.65.24 2.87.12 3.17.75.8 1.2 1.82 1.2 3.08 0 4.45-2.69 5.42-5.25 5.7.41.35.77 1.03.77 2.08v3.09c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-2 text-sm text-slate-400">© <span id="year"></span> Acme Digital. All rights reserved.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn && menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    // Form validation & submit (mock)
+    const form = document.getElementById('contactForm');
+    const firstName = document.getElementById('firstName');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    const status = document.getElementById('formStatus');
+
+    function showError(el, msgId) {
+      el.classList.add('border-rose-400');
+      document.getElementById(msgId).classList.remove('hidden');
+    }
+    function clearError(el, msgId) {
+      el.classList.remove('border-rose-400');
+      document.getElementById(msgId).classList.add('hidden');
+    }
+
+    form && form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (!firstName.value.trim()) { showError(firstName, 'firstNameError'); valid = false; } else { clearError(firstName, 'firstNameError'); }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email.value.trim())) { showError(email, 'emailError'); valid = false; } else { clearError(email, 'emailError'); }
+      if (!message.value.trim() || message.value.trim().length < 10) { showError(message, 'messageError'); valid = false; } else { clearError(message, 'messageError'); }
+
+      if (!valid) return;
+
+      // Mock submit — replace with real endpoint
+      status.classList.remove('hidden');
+      status.textContent = 'Sending…';
+
+      setTimeout(() => {
+        status.textContent = "Thanks — we'll be in touch soon.";
+        form.reset();
+      }, 900);
+    });
+
+    // Small UX: remove error on input
+    [firstName, email, message].forEach(el => {
+      el && el.addEventListener('input', () => {
+        el.classList.remove('border-rose-400');
+        const err = document.getElementById(el.id + 'Error');
+        if (err) err.classList.add('hidden');
+      });
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
